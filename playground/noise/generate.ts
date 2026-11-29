@@ -1,4 +1,4 @@
-import { Noise2D, Noise3D } from '../../src/noiseMap/index.js';
+import { Noise2D, Noise3D } from '../../src/index.js';
 import { els } from '../ui/dom.js';
 import { draw } from '../ui/draw.js';
 import { showError } from '../ui/error.js';

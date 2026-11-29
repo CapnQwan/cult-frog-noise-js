@@ -22,5 +22,7 @@
   "prettier.enable": false,
   "eslint.enable": false,
 
+  "biome.lsp.watcher.kind": "polling",
+
   "typescript.tsdk": "node_modules/typescript/lib"
 }

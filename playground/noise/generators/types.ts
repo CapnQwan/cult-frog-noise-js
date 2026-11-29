@@ -1,4 +1,4 @@
-import type { Noise2D, Noise3D } from '../../../src/noiseMap/index.js';
+import type { Noise2D, Noise3D } from '../../../src/index.js';
 
 export interface Param {
   key: string;

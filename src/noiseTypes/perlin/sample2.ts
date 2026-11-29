@@ -1,6 +1,6 @@
 import { Easing, lerp } from '@cult-frog/math';
 
-import { Hashes } from '../hashes/index.js';
+import { Hashes } from '../../hashes/index.js';
 
 /**
  * Dot product of the gradient hashed for lattice corner (`cx`, `cy`) with the

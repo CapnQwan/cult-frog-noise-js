@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { Noise3D } from '../../noiseMap/index.js';
+import { Noise3D } from '../../../noiseMap/index.js';
 import * as Perlin3D from '../3d.js';
 import { DEFAULT_PERLIN_3D_OPTIONS } from '../defaultOptions.js';
 

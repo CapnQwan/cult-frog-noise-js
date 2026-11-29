@@ -1,4 +1,4 @@
-import { Noise3D } from '../../src/noiseMap/index.js';
+import { Noise3D } from '../../src/index.js';
 import { settings } from '../noise/settings.js';
 import { StatsAccumulator } from '../noise/stats.js';
 import { getView } from '../noise/view.js';

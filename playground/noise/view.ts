@@ -1,4 +1,4 @@
-import type { Noise2D, Noise3D } from '../../src/noiseMap/index.js';
+import type { Noise2D, Noise3D } from '../../src/index.js';
 import type { Stats } from './stats.js';
 
 /** The most recently generated noise, plus everything derived from it for display. */

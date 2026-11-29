@@ -1,4 +1,4 @@
-import { Noise2D, Noise3D } from '../../src/noiseMap/index.js';
+import { Noise2D, Noise3D } from '../../src/index.js';
 import { fmt } from '../helpers/format.js';
 import { settings } from '../noise/settings.js';
 import { getView } from '../noise/view.js';

@@ -1,5 +1,5 @@
-import { Hashes } from '../hashes/index.js';
-import { Noise2D } from '../noiseMap/index.js';
+import { Hashes } from '../../hashes/index.js';
+import { Noise2D } from '../../noiseMap/index.js';
 import { DEFAULT_NOISE_2D_OPTIONS } from './defaultOptions.js';
 
 import type { Noise2dOptions } from './_types/options.js';

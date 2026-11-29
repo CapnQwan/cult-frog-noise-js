@@ -1,42 +1,10 @@
-import { Random } from '@cult-frog/random';
-
-import { Noise2D } from '../noiseMap/index.js';
+import { getOctaveConfig } from '../../fractal/index.js';
+import { Noise2D } from '../../noiseMap/index.js';
 import { DEFAULT_PERLIN_2D_OPTIONS } from './defaultOptions.js';
 import { validateOptions2 } from './options.js';
 import { sample2 } from './sample2.js';
 
 import type { Perlin2dOptions } from './_types/options.js';
-
-const OFFSET_RANGE = 100_000;
-
-/**
- * Seed-derived per-octave sample offsets (x, y interleaved) and the sum of all
- * octave amplitudes, which bounds the summed noise.
- *
- * The offsets stop every octave sharing the lattice origin. They deliberately
- * exclude `offsetX`/`offsetY`, so every chunk of a world adds the same constants
- * to the same exact integer world position and gets bit-identical samples.
- */
-function getOctaveConfig(
-  config: Perlin2dOptions
-): [octaveOffsets: Float32Array, maxPossibleHeight: number] {
-  const octaveOffsets = new Float32Array(config.octaves * 2);
-  const prng = new Random(config.seed);
-
-  let maxPossibleHeight = 0;
-  let amplitude = 1;
-
-  for (let i = 0; i < config.octaves; i++) {
-    const index = i * 2;
-    octaveOffsets[index] = prng.float(-OFFSET_RANGE, OFFSET_RANGE);
-    octaveOffsets[index + 1] = prng.float(-OFFSET_RANGE, OFFSET_RANGE);
-
-    maxPossibleHeight += amplitude;
-    amplitude *= config.persistence;
-  }
-
-  return [octaveOffsets, maxPossibleHeight];
-}
 
 /**
  * Summed octaves at an integer world cell, in ±`maxPossibleHeight`. Assumes
@@ -101,7 +69,7 @@ export function create(
   const values = Noise2D.getValues(noise);
   const invScale = 1 / config.scale;
 
-  const [octaveOffsets, maxPossibleHeight] = getOctaveConfig(config);
+  const [octaveOffsets, maxPossibleHeight] = getOctaveConfig(config, 2);
   const invRange = 0.5 / maxPossibleHeight;
 
   let index = 0;

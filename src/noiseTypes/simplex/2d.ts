@@ -1,0 +1,86 @@
+import { getOctaveConfig } from '../../fractal/index.js';
+import { Noise2D } from '../../noiseMap/index.js';
+import { DEFAULT_SIMPLEX_2D_OPTIONS } from './defaultOptions.js';
+import { validateOptions2 } from './options.js';
+import { sample2 } from './sample2.js';
+
+import type { Simplex2dOptions } from './_types/index.js';
+
+/**
+ * Creates a `width` × `height` map of fractal (multi-octave) simplex noise in
+ * [0, 1]. The caller owns the returned map.
+ *
+ * Each value depends only on its world cell (`x + offsetX`, `y + offsetY`) and
+ * the other options, never on the map's size. Chunks of any size, created with
+ * the same options and their world origin as the offset, agree bit for bit
+ * wherever they overlap.
+ *
+ * The mapping to [0, 1] is fixed by the options, not stretched to each map's own
+ * minimum and maximum, which keeps chunks consistent. Simplex fills that range
+ * far more than Perlin does: with the defaults a 256 × 256 map spans roughly
+ * 0.05–0.96 (Perlin roughly 0.2–0.8), and a single octave reaches almost exactly
+ * 0 and 1. A threshold tuned for one, such as a sea level, covers a different
+ * share of the map with the other at the same options.
+ *
+ * Throws if the size is not a positive integer or an option breaks its contract
+ * in {@link Simplex2dOptions}.
+ */
+export function create(
+  width: number,
+  height: number,
+  options: Partial<Simplex2dOptions> = {}
+): Noise2D {
+  const noise = Noise2D.create(width, height);
+
+  const config = { ...DEFAULT_SIMPLEX_2D_OPTIONS, ...options };
+  validateOptions2(config);
+
+  const values = Noise2D.getValues(noise);
+  const invScale = 1 / config.scale;
+
+  const [octaveOffsets, maxPossibleHeight] = getOctaveConfig(config, 2);
+  const invRange = 0.5 / maxPossibleHeight;
+
+  let index = 0;
+  for (let y = 0; y < height; y++) {
+    const worldY = y + config.offsetY;
+    for (let x = 0; x < width; x++) {
+      const worldX = x + config.offsetX;
+      const value = samplePoint(worldX, worldY, config, octaveOffsets, invScale);
+      values[index++] = value * invRange + 0.5;
+    }
+  }
+
+  return noise;
+}
+
+/**
+ * Summed octaves at an integer world cell, in ±`maxPossibleHeight`. Assumes
+ * `config` is validated: `octaveOffsets` then holds exactly `config.octaves`
+ * pairs, so the indexed reads below are always in bounds.
+ */
+function samplePoint(
+  worldX: number,
+  worldY: number,
+  config: Simplex2dOptions,
+  octaveOffsets: Float32Array,
+  invScale: number
+): number {
+  let amplitude = 1;
+  let frequency = 1;
+  let noiseHeight = 0;
+
+  for (let i = 0; i < config.octaves; i++) {
+    const index = i * 2;
+    const scaledFrequency = invScale * frequency;
+    const sampleX = (worldX + (octaveOffsets[index] as number)) * scaledFrequency;
+    const sampleY = (worldY + (octaveOffsets[index + 1] as number)) * scaledFrequency;
+
+    noiseHeight += sample2(sampleX, sampleY, config.seed) * amplitude;
+
+    amplitude *= config.persistence;
+    frequency *= config.lacunarity;
+  }
+
+  return noiseHeight;
+}
