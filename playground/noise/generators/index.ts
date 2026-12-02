@@ -1,4 +1,6 @@
 import {
+  Cellular2,
+  Cellular3,
   Perlin2,
   Perlin3,
   Simplex2,
@@ -6,7 +8,16 @@ import {
   WhiteNoise2,
   WhiteNoise3,
 } from '../../../src/index.js';
-import { FRACTAL, OFFSET_X, OFFSET_Y, OFFSET_Z, SEED } from './params.js';
+import {
+  CELL_DEPTH,
+  CELL_HEIGHT,
+  CELL_WIDTH,
+  FRACTAL,
+  OFFSET_X,
+  OFFSET_Y,
+  OFFSET_Z,
+  SEED,
+} from './params.js';
 
 import type { Generator } from './types.js';
 
@@ -57,5 +68,19 @@ export const GENERATORS: Generator[] = [
     dims: 3,
     params: [SEED, ...FRACTAL, OFFSET_X, OFFSET_Y, OFFSET_Z],
     create: (width, height, depth, params) => Simplex3.create(width, height, depth, params),
+  },
+  {
+    id: 'cellular-2d',
+    label: 'Cellular 2D',
+    dims: 2,
+    params: [SEED, CELL_WIDTH, CELL_HEIGHT, OFFSET_X, OFFSET_Y],
+    create: (width, height, params) => Cellular2.create(width, height, params),
+  },
+  {
+    id: 'cellular-3d',
+    label: 'Cellular 3D',
+    dims: 3,
+    params: [SEED, CELL_WIDTH, CELL_HEIGHT, CELL_DEPTH, OFFSET_X, OFFSET_Y, OFFSET_Z],
+    create: (width, height, depth, params) => Cellular3.create(width, height, depth, params),
   },
 ];
