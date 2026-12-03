@@ -77,8 +77,8 @@ describe('cellular/2d', () => {
   describe('create', () => {
     it('should create a map with the requested size', () => {
       const noise = Cellular2D.create(20, 12, { offsetX: 19, offsetY: 0 });
-      expect(Noise2D.getWidth(noise)).toBe(20);
-      expect(Noise2D.getHeight(noise)).toBe(12);
+      expect(Noise2D.width(noise)).toBe(20);
+      expect(Noise2D.height(noise)).toBe(12);
     });
 
     it.each<Partial<Cellular2dOptions>>([

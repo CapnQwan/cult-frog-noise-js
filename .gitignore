@@ -58,6 +58,7 @@ Thumbs.db
 # =========================
 .tmp/
 temp/
+.claude/
 
 # Never commit compiled output that lands next to sources
 src/**/*.js

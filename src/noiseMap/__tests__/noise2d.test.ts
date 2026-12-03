@@ -13,6 +13,8 @@ describe('Noise2D', () => {
     const noise = Noise2D.create(5, 10);
     expect(noise[0]).toBe(5);
     expect(noise[1]).toBe(10);
+    expect(Noise2D.width(noise)).toBe(5);
+    expect(Noise2D.height(noise)).toBe(10);
   });
 
   it('should set and get a value in the noise map', () => {

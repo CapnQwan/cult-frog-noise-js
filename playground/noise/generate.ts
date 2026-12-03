@@ -42,7 +42,7 @@ export function generate(): void {
     if (generator.dims === 2) {
       const [noise, createMs] = time(() => generator.create(width, height, params));
       const [frame, pixelMs] = time(() =>
-        toImageData(Noise2D.toPixelBuffer(noise), Noise2D.getWidth(noise), Noise2D.getHeight(noise))
+        toImageData(Noise2D.toPixelBuffer(noise), Noise2D.width(noise), Noise2D.height(noise))
       );
       const [stats, statsMs] = time(() => {
         const acc = new StatsAccumulator();

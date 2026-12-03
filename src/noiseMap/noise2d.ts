@@ -26,11 +26,11 @@ export function create(width: number, height: number): Noise2D {
   return noise;
 }
 
-export function getWidth(noise: Noise2D): number {
+export function width(noise: Noise2D): number {
   return noise[0];
 }
 
-export function getHeight(noise: Noise2D): number {
+export function height(noise: Noise2D): number {
   return noise[1];
 }
 

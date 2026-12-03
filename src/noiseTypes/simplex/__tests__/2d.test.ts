@@ -37,8 +37,8 @@ describe('simplex/2d', () => {
   describe('create', () => {
     it('should create a map with the requested size', () => {
       const noise = Simplex2D.create(24, 16);
-      expect(Noise2D.getWidth(noise)).toBe(24);
-      expect(Noise2D.getHeight(noise)).toBe(16);
+      expect(Noise2D.width(noise)).toBe(24);
+      expect(Noise2D.height(noise)).toBe(16);
     });
 
     it.each<Partial<Simplex2dOptions>>([
