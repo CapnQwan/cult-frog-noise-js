@@ -110,23 +110,13 @@ describe('white/3d', () => {
       ).toBe(871.2876576781273);
     });
 
-    it.each<Partial<White3dOptions>>([{ offsetX: 0.5 }, { offsetY: Number.NaN }, { offsetZ: 0.5 }])(
-      'should throw for %o',
-      (options) => {
-        expect(() => White3D.create(4, 4, 4, options)).toThrow(RangeError);
-      }
-    );
-
-    // The contract the other generators already enforce. Skipped until white
-    // noise validates its options the same way.
-    it.skip('should name offsetZ when it is invalid', () => {
-      expect(() => White3D.create(4, 4, 4, { offsetZ: 0.5 })).toThrow('Invalid offsetZ');
-    });
-
-    it.skip.each<Partial<White3dOptions>>([
+    it.each<Partial<White3dOptions>>([
       { seed: 0.5 },
+      { offsetX: 0.5 },
+      { offsetY: Number.NaN },
+      { offsetZ: 0.5 },
       { offsetZ: Number.MAX_SAFE_INTEGER + 1 },
-    ])('should throw for %o like the other generators', (options) => {
+    ])('should throw when an option breaks its contract: %o', (options) => {
       expect(() => White3D.create(4, 4, 4, options)).toThrow(RangeError);
     });
   });

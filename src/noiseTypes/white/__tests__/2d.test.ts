@@ -91,20 +91,13 @@ describe('white/2d', () => {
       );
     });
 
-    it.each<Partial<White2dOptions>>([{ offsetX: 0.5 }, { offsetY: Number.NaN }])(
-      'should throw for %o',
-      (options) => {
-        expect(() => White2D.create(4, 4, options)).toThrow(RangeError);
-      }
-    );
-
-    // The contract the other generators already enforce. Skipped until white
-    // noise validates its options the same way.
-    it.skip.each<Partial<White2dOptions>>([
+    it.each<Partial<White2dOptions>>([
       { seed: 0.5 },
+      { offsetX: 0.5 },
+      { offsetY: Number.NaN },
       { offsetX: Number.MAX_SAFE_INTEGER + 1 },
       { offsetY: -(2 ** 60) },
-    ])('should throw for %o like the other generators', (options) => {
+    ])('should throw when an option breaks its contract: %o', (options) => {
       expect(() => White2D.create(4, 4, options)).toThrow(RangeError);
     });
   });

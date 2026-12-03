@@ -1,6 +1,7 @@
 import { Hashes } from '../../hashes/index.js';
 import { Noise2D } from '../../noiseMap/index.js';
 import { DEFAULT_WHITE_2D_OPTIONS } from './defaultOptions.js';
+import { validateOptions2 } from './options.js';
 
 import type { White2dOptions } from './_types/options.js';
 
@@ -13,8 +14,7 @@ export function create(
 
   const config = { ...DEFAULT_WHITE_2D_OPTIONS, ...options };
 
-  if (!(Number.isInteger(config.offsetX) && Number.isInteger(config.offsetY)))
-    throw new RangeError('Invalid offsetX or offsetY');
+  validateOptions2(config);
 
   const seed = config.seed;
 
