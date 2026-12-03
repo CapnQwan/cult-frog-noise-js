@@ -5,8 +5,8 @@ import {
   Perlin3,
   Simplex2,
   Simplex3,
-  WhiteNoise2,
-  WhiteNoise3,
+  White2,
+  White3,
 } from '../../../src/index.js';
 import {
   CELL_DEPTH,
@@ -32,14 +32,14 @@ export const GENERATORS: Generator[] = [
     label: 'White noise 2D',
     dims: 2,
     params: [SEED, OFFSET_X, OFFSET_Y],
-    create: (width, height, params) => WhiteNoise2.create(width, height, params),
+    create: (width, height, params) => White2.create(width, height, params),
   },
   {
     id: 'white-noise-3d',
     label: 'White noise 3D',
     dims: 3,
     params: [SEED, OFFSET_X, OFFSET_Y, OFFSET_Z],
-    create: (width, height, depth, params) => WhiteNoise3.create(width, height, depth, params),
+    create: (width, height, depth, params) => White3.create(width, height, depth, params),
   },
   {
     id: 'perlin-2d',

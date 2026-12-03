@@ -1,17 +1,17 @@
 import { Hashes } from '../../hashes/index.js';
 import { Noise2D } from '../../noiseMap/index.js';
-import { DEFAULT_NOISE_2D_OPTIONS } from './defaultOptions.js';
+import { DEFAULT_WHITE_2D_OPTIONS } from './defaultOptions.js';
 
-import type { Noise2dOptions } from './_types/options.js';
+import type { White2dOptions } from './_types/options.js';
 
 export function create(
   width: number,
   height: number,
-  options: Partial<Noise2dOptions> = {}
+  options: Partial<White2dOptions> = {}
 ): Noise2D {
   const noise = Noise2D.create(width, height);
 
-  const config = { ...DEFAULT_NOISE_2D_OPTIONS, ...options };
+  const config = { ...DEFAULT_WHITE_2D_OPTIONS, ...options };
 
   if (!(Number.isInteger(config.offsetX) && Number.isInteger(config.offsetY)))
     throw new RangeError('Invalid offsetX or offsetY');

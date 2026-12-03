@@ -1,18 +1,18 @@
 import { Hashes } from '../../hashes/index.js';
 import { Noise3D } from '../../noiseMap/index.js';
-import { DEFAULT_NOISE_3D_OPTIONS } from './defaultOptions.js';
+import { DEFAULT_WHITE_3D_OPTIONS } from './defaultOptions.js';
 
-import type { Noise3dOptions } from './_types/options.js';
+import type { White3dOptions } from './_types/options.js';
 
 export function create(
   width: number,
   height: number,
   depth: number,
-  options: Partial<Noise3dOptions> = {}
+  options: Partial<White3dOptions> = {}
 ): Noise3D {
   const noise = Noise3D.create(width, height, depth);
 
-  const config = { ...DEFAULT_NOISE_3D_OPTIONS, ...options };
+  const config = { ...DEFAULT_WHITE_3D_OPTIONS, ...options };
 
   if (
     !(
