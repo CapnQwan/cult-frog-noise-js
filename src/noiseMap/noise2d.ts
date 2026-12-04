@@ -15,6 +15,14 @@ function getIndex(noise: Noise2D, x: number, y: number): number {
   return y * width + x + HEADER_LENGTH;
 }
 
+/**
+ * Allocates a zero-filled `width` × `height` map. The caller owns it; every
+ * generator returns a map made here and keeps no reference to it.
+ *
+ * Throws a `RangeError` unless both sizes are positive integers. The sizes are
+ * stored in the map's Float32 header, which holds integers exactly only up to
+ * 2^24, so larger sizes are not supported.
+ */
 export function create(width: number, height: number): Noise2D {
   if (!(Number.isInteger(width) && Number.isInteger(height)))
     throw new RangeError('Invalid width or height');
@@ -26,10 +34,12 @@ export function create(width: number, height: number): Noise2D {
   return noise;
 }
 
+/** Number of columns, read from the map's header. */
 export function width(noise: Noise2D): number {
   return noise[0];
 }
 
+/** Number of rows, read from the map's header. */
 export function height(noise: Noise2D): number {
   return noise[1];
 }
@@ -45,14 +55,30 @@ export function getValues(noise: Noise2D): Float32Array {
   return noise.subarray(HEADER_LENGTH);
 }
 
+/**
+ * Writes `value` to cell (`x`, `y`), rounded to Float32 like every map value.
+ * Throws a `RangeError` unless both coordinates are integers inside the map.
+ * The check runs on every call; for whole-map passes use {@link getValues}.
+ */
 export function set(noise: Noise2D, x: number, y: number, value: number): void {
   noise[getIndex(noise, x, y)] = value;
 }
 
+/**
+ * Reads cell (`x`, `y`). Throws a `RangeError` unless both coordinates are
+ * integers inside the map. The check runs on every call; for whole-map passes
+ * use {@link getValues}.
+ */
 export function get(noise: Noise2D, x: number, y: number): number {
   return noise[getIndex(noise, x, y)] as number;
 }
 
+/**
+ * Calls `callback` once per cell in row-major order (x fastest), with the
+ * cell's value and coordinates. Writing to the map from the callback is safe:
+ * each value is read just before its call. Each read is bounds-checked like
+ * {@link get}, so hot loops should use {@link getValues} instead.
+ */
 export function forEach(
   noise: Noise2D,
   callback: (value: number, x: number, y: number) => void
@@ -65,6 +91,15 @@ export function forEach(
   }
 }
 
+/**
+ * A new greyscale RGBA image of the map: 4 bytes per cell in row-major order,
+ * with each channel set to `value * 255` truncated and alpha 255.
+ *
+ * Expects values in [0, 1], which every generator produces. Values outside it
+ * wrap around rather than clamp (1.5 becomes 126, not 255), because `Uint8Array`
+ * stores numbers modulo 256. For `ImageData`, wrap the result's bytes in a
+ * `Uint8ClampedArray`; no copy is needed.
+ */
 export function toPixelBuffer(noise: Noise2D): Uint8Array {
   const [width, height] = noise;
   const pixelBuffer = new Uint8Array(width * height * 4);

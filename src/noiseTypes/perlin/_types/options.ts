@@ -1,26 +1,11 @@
 import type { FractalOptions } from '../../../fractal/index.js';
 
 /**
- * Options for 2D Perlin noise. A map is a pure function of its size and these
- * options, so the same options reproduce it exactly on any JS engine.
- *
- * Besides each field's own contract, `scale`, `lacunarity` and `octaves` are
- * rejected together when the finest octave's frequency is so high that sample
- * coordinates would overflow. That takes extreme values (lacunarity 2 stays far
- * inside the limit even at 32 octaves), and the check does not depend on the
- * offsets, so options that work for one chunk work for every chunk.
+ * Options for 2D Perlin noise: the shared {@link FractalOptions} plus the map's
+ * world offset. A map is a pure function of its size and these options, so the
+ * same options reproduce it exactly on any JS engine.
  */
 export interface Perlin2dOptions extends FractalOptions {
-  /**
-   * Width of one lattice cell of the first octave, in map cells. Larger values
-   * zoom in. Finite and greater than 0.
-   */
-  scale: number;
-  /**
-   * Frequency multiplier from one octave to the next; 2 halves the feature size
-   * each octave. Finite and greater than 0.
-   */
-  lacunarity: number;
   /**
    * World x of the map's first column, in map cells. A safe integer (|v| < 2^53),
    * so `x + offsetX` is exact and a chunk at offset 64 reproduces column 64 of a

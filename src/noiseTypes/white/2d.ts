@@ -5,6 +5,20 @@ import { validateOptions2 } from './options.js';
 
 import type { White2dOptions } from './_types/options.js';
 
+/**
+ * Creates a `width` × `height` map of white noise in [0, 1): every cell gets an
+ * independent, uniformly distributed value with no relation to its neighbours.
+ * The caller owns the returned map.
+ *
+ * Each value is the top 24 bits of the hash of its world cell (`x + offsetX`,
+ * `y + offsetY`) and the seed, divided by 2^24. 24 bits is all a Float32 can
+ * hold exactly, so values are spaced 2^-24 apart and never reach 1. Values
+ * depend only on the world cell and the seed, so chunks of any size agree bit
+ * for bit where they overlap.
+ *
+ * Throws if the size is not a positive integer or an option breaks its contract
+ * in {@link White2dOptions}.
+ */
 export function create(
   width: number,
   height: number,

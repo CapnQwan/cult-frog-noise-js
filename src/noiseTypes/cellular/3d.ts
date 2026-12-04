@@ -37,10 +37,11 @@ const INV_2_POW_32 = 2 ** -32;
  * range is used even less: 64³ maps span roughly 0–0.65 (2D reaches about 0.8)
  * and average about 0.3.
  *
- * Only the 3×3×3 block of grid cells around each sample is searched (27
- * points per value), so the true nearest point is occasionally missed. As in
- * 2D this is rare for cube-shaped cells but leaves visible seams when one side
- * of the cell is much longer than another.
+ * Known limitation, as in 2D: only the 3×3×3 block of grid cells around each
+ * sample is searched (27 points per value), so the true nearest point is missed
+ * when it lies two cells over. Cube-shaped cells are effectively unaffected, but
+ * misses grow with the cell's aspect ratio and show as visible seams: roughly
+ * 0.05% of values at 10 × 10 × 20 and 2% at 5 × 10 × 20.
  *
  * Throws if the size is not a positive integer or an option breaks its contract
  * in {@link Cellular3dOptions}.

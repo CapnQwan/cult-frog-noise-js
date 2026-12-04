@@ -5,6 +5,19 @@ import { validateOptions3 } from './options.js';
 
 import type { White3dOptions } from './_types/options.js';
 
+/**
+ * Creates a `width` × `height` × `depth` map of white noise in [0, 1): every
+ * cell gets an independent, uniformly distributed value. The caller owns the
+ * returned map.
+ *
+ * Works like the 2D version with a third axis: each value is the top 24 bits of
+ * the hash of its world cell (`x + offsetX`, `y + offsetY`, `z + offsetZ`) and
+ * the seed, divided by 2^24, so chunks of any size agree bit for bit where they
+ * overlap.
+ *
+ * Throws if the size is not a positive integer or an option breaks its contract
+ * in {@link White3dOptions}.
+ */
 export function create(
   width: number,
   height: number,
