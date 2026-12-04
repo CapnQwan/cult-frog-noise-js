@@ -2,7 +2,19 @@
 
 All notable changes to this package are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this package follows [Semantic Versioning](https://semver.org).
 
-## [0.1.0] - 4-12-2026
+## [Unreleased]
+
+## [0.1.1] - 2026-12-04
+
+### Fixed
+
+- The date of the 0.1.0 entry in this changelog.
+
+### Changed
+
+- Releases are now published from CI with npm provenance.
+
+## [0.1.0] - 2026-12-04
 
 ### Added
 
